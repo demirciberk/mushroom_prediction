@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mushroom Classifier</title>
+    <meta name="description" content="AI powered mushroom edibility classification">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo-icon">🍄</div>
+            <h1>Mushroom Classifier</h1>
+            <p>Enter mushroom features below to determine if it's edible or poisonous using our AI model.</p>
+        </header>
+
+        <main>
+            <div class="actions">
+                <button type="button" id="fill-example-btn" class="secondary-btn">Fill Example Data</button>
+            </div>
+            
+            <form id="prediction-form">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="cap-shape">Cap Shape</label>
+                        <input type="text" id="cap-shape" name="cap-shape" placeholder="e.g. x" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="cap-surface">Cap Surface</label>
+                        <input type="text" id="cap-surface" name="cap-surface" placeholder="e.g. s" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="cap-color">Cap Color</label>
+                        <input type="text" id="cap-color" name="cap-color" placeholder="e.g. n" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="bruises">Bruises (t/f)</label>
+                        <input type="text" id="bruises" name="bruises" placeholder="e.g. t" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="odor">Odor</label>
+                        <input type="text" id="odor" name="odor" placeholder="e.g. p" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="gill-attachment">Gill Attachment</label>
+                        <input type="text" id="gill-attachment" name="gill-attachment" placeholder="e.g. f" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="gill-spacing">Gill Spacing</label>
+                        <input type="text" id="gill-spacing" name="gill-spacing" placeholder="e.g. c" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="gill-size">Gill Size</label>
+                        <input type="text" id="gill-size" name="gill-size" placeholder="e.g. n" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="gill-color">Gill Color</label>
+                        <input type="text" id="gill-color" name="gill-color" placeholder="e.g. k" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="stalk-shape">Stalk Shape</label>
+                        <input type="text" id="stalk-shape" name="stalk-shape" placeholder="e.g. e" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="stalk-root">Stalk Root</label>
+                        <input type="text" id="stalk-root" name="stalk-root" placeholder="e.g. e" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="stalk-surface-above-ring">Stalk Surface (Above Ring)</label>
+                        <input type="text" id="stalk-surface-above-ring" name="stalk-surface-above-ring" placeholder="e.g. s" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="stalk-surface-below-ring">Stalk Surface (Below Ring)</label>
+                        <input type="text" id="stalk-surface-below-ring" name="stalk-surface-below-ring" placeholder="e.g. s" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="stalk-color-above-ring">Stalk Color (Above Ring)</label>
+                        <input type="text" id="stalk-color-above-ring" name="stalk-color-above-ring" placeholder="e.g. w" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="stalk-color-below-ring">Stalk Color (Below Ring)</label>
+                        <input type="text" id="stalk-color-below-ring" name="stalk-color-below-ring" placeholder="e.g. w" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="veil-type">Veil Type</label>
+                        <input type="text" id="veil-type" name="veil-type" placeholder="e.g. p" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="veil-color">Veil Color</label>
+                        <input type="text" id="veil-color" name="veil-color" placeholder="e.g. w" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="ring-number">Ring Number</label>
+                        <input type="text" id="ring-number" name="ring-number" placeholder="e.g. o" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="ring-type">Ring Type</label>
+                        <input type="text" id="ring-type" name="ring-type" placeholder="e.g. p" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="spore-print-color">Spore Print Color</label>
+                        <input type="text" id="spore-print-color" name="spore-print-color" placeholder="e.g. k" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="population">Population</label>
+                        <input type="text" id="population" name="population" placeholder="e.g. s" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="habitat">Habitat</label>
+                        <input type="text" id="habitat" name="habitat" placeholder="e.g. u" required>
+                    </div>
+                </div>
+
+                <div class="submit-container">
+                    <button type="submit" id="submit-btn" class="primary-btn">
+                        <span class="btn-text">Predict Edibility</span>
+                        <div class="spinner hidden"></div>
+                    </button>
+                </div>
+            </form>
+
+            <div id="result-container" class="result-card hidden">
+                <h2 id="prediction-title">Result</h2>
+                <div class="confidence-bar-bg">
+                    <div id="confidence-bar" class="confidence-bar-fill"></div>
+                </div>
+                <p id="prediction-details"></p>
+            </div>
+            
+            <div id="error-container" class="error-card hidden">
+                <p id="error-message"></p>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

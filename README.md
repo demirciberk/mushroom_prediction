@@ -9,6 +9,10 @@ FastAPI service that uses a PyTorch feedforward neural network to classify mushr
 - scikit-learn preprocessing
 - Static HTML/CSS/JavaScript frontend
 
+## Flow
+
+Mushroom features → preprocessing → PyTorch classifier → FastAPI prediction endpoint → web interface.
+
 ## Setup
 
 ```bash
